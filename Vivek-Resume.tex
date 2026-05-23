@@ -1,0 +1,195 @@
+%-------------------------
+% Vivek Nakka - Resume
+% Compile with: xelatex
+% Requires: Helvetica Neue (ships with macOS)
+%-------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[left=0.55in,right=0.55in,top=0.52in,bottom=0.52in]{geometry}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{fontawesome5}
+
+% --- Font: Helvetica Neue ---
+\setmainfont{Helvetica Neue}[
+  BoldFont       = {Helvetica Neue Bold},
+  ItalicFont     = {Helvetica Neue Italic},
+  BoldItalicFont = {Helvetica Neue Bold Italic},
+  Numbers        = {Monospaced, Lining},
+  Ligatures      = TeX
+]
+\newfontfamily\hnlight{Helvetica Neue Light}
+\newfontfamily\hnmedium{Helvetica Neue Medium}
+
+% --- Vertical rhythm ---
+\linespread{1.10}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+
+% --- Colors ---
+\definecolor{accent}{HTML}{111111}
+\definecolor{datecolor}{HTML}{777777}
+\definecolor{rolecolor}{HTML}{555555}
+\definecolor{rulecolor}{HTML}{CCCCCC}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\setlength{\tabcolsep}{0pt}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+% --- Section: 13pt bold, light gray rule 0.4pt ---
+\titleformat{\section}
+  {\fontsize{13pt}{16pt}\selectfont\bfseries\color{accent}}
+  {}
+  {0em}
+  {}
+  [\vspace{2pt}{\color{rulecolor}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+% --- Typographic commands ---
+% Fix 2: strict hierarchy — date light/gray, role italic/gray, location smaller/gray
+\newcommand{\resumedate}[1]{{\hnlight\small\color{datecolor}#1}}
+\newcommand{\resumerole}[1]{{\itshape\color{rolecolor}#1}}
+\newcommand{\resumeloc}[1]{{\hnlight\fontsize{9.5pt}{11pt}\selectfont\color{rolecolor}#1}}
+\newcommand{\resumeprojectdate}[1]{{\hnlight\small\color{datecolor}#1}}
+
+% Fix 3: proper bullet, muted
+\renewcommand\labelitemi{{\color[HTML]{444444}\textbullet}}
+\renewcommand\labelitemii{{\color[HTML]{444444}\textbullet}}
+
+% --- List environments ---
+\newcommand{\resumeSubHeadingListStart}{%
+  \begin{itemize}[leftmargin=0pt, label={}, itemsep=4pt, topsep=1pt, parsep=0pt]%
+}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt, parsep=0pt]%
+}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+% Fix 2: company bold/black, date light/gray — four distinct styled elements
+\newcommand{\resumeSubheading}[4]{%
+  \item[]%
+  \begin{tabular*}{\textwidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \resumedate{#2} \\[2pt]
+    \resumerole{#3} & \resumeloc{#4} \\
+  \end{tabular*}%
+}
+
+% Project dates lighter/smaller than job dates
+\newcommand{\resumeProjectHeading}[2]{%
+  \item[]%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \small #1 & \resumeprojectdate{#2} \\
+  \end{tabular*}%
+}
+
+\newcommand{\resumeItem}[1]{\item\small #1}
+
+%-------------------------------------------
+\begin{document}
+
+%---------- HEADING ----------
+\begin{center}
+    % Fix 7: letterspaced all-caps name
+    {\fontsize{22pt}{26pt}\selectfont\bfseries\addfontfeatures{LetterSpace=8}VIVEK NAKKA}\\[5pt]
+    {\small\color{rolecolor} Bangalore, India}\\[4pt]
+    % Fix 4: pipe separators, cleaner contact line
+    {\small
+      \faPhone\ \href{tel:+918179986536}{+91-8179986536}
+      \hspace{0.7em}|\hspace{0.7em}
+      \faEnvelope\ \href{mailto:npvivek01@gmail.com}{npvivek01@gmail.com}
+      \hspace{0.7em}|\hspace{0.7em}
+      \faLinkedinIn\ \href{https://linkedin.com/in/npvivek}{npvivek}
+      \hspace{0.7em}|\hspace{0.7em}
+      \faGithub\ \href{https://github.com/Npvivek}{Npvivek}
+    }
+\end{center}
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {JPMorganChase}{Dec 2024 -- Present}
+    {Applied AI/ML Engineer}{Bangalore, India}
+    \resumeItemListStart
+      \resumeItem{Building a multi-agent AI system for CIB Markets Engineering \& Architecture to decompose a legacy monolithic pricing platform (20+ service boundaries) into a modern component-based architecture.}
+      \resumeItem{Designing LLM-driven agentic workflows that parse and analyze legacy codebases, auto-generating target-state service components to eliminate manual rewrite overhead across the migration.}
+      \resumeItem{Embedding LLM automation into a mission-critical modernization program serving CIB Markets pricing infrastructure across multiple asset classes and trading desks.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {ContinuServe}{June 2024 -- Dec 2024}
+    {AI/ML Engineer}{Bangalore, India}
+    \resumeItemListStart
+      \resumeItem{Architected a multimodal document classification pipeline using API-based LLMs and advanced prompt engineering, achieving 95\%+ accuracy in production.}
+      \resumeItem{Fine-tuned Qwen2-VL with LoRA adapters (PEFT), freezing 98\%+ of base parameters while improving classification performance by 30\% --- delivering accuracy gains at a fraction of full fine-tune compute.}
+      \resumeItem{Built LangGraph/CrewAI agentic workflows that autonomously explore structured datasets and auto-generate analytics-ready Python scripts, cutting ad-hoc reporting turnaround from days to under an hour.}
+      \resumeItem{Shipped Dockerized Flask/FastAPI microservices for SharePoint automation and DL pipeline orchestration, deployed to cloud and serving concurrent internal team workflows in production.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Neetprep Gooded Technologies}{Sep 2022 -- Dec 2022}
+    {Software Development Engineer Intern}{New Delhi, India}
+    \resumeItemListStart
+      \resumeItem{Engineered a course-delivery frontend (HTML/CSS/JS) against a Ruby on Rails MVC backend, shipping features iteratively across two-week agile sprint cycles.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- PROJECTS ----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{\href{https://github.com/Npvivek/PDF-QA-Chatbot}{Internal Policy Retrieval Engine}}
+     \hspace{0.4em}{\color{rolecolor}|}\hspace{0.4em}
+     \textit{\small Python, LangChain, FAISS, HuggingFace, GroQ}}
+    {Sep 2024}
+    \resumeItemListStart
+      \resumeItem{Engineered a low-latency semantic retrieval system over internal policy documents; applied FAISS vector indexing with HuggingFace embeddings and constrained GroQ inference to enforce strict retrieval boundaries, eliminating hallucinated out-of-scope responses.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{\href{https://github.com/Npvivek/Anime-Recommender}{Anime Recommender System}}
+     \hspace{0.4em}{\color{rolecolor}|}\hspace{0.4em}
+     \textit{\small Python, LangChain, ChromaDB}}
+    {Aug 2024}
+    \resumeItemListStart
+      \resumeItem{Eliminated keyword-matching brittleness by fine-tuning SentenceTransformers on domain-specific synopses and routing queries through a ChromaDB-backed RetrievalQA chain, enabling nuanced multi-turn preference resolution over a corpus of 10k+ titles.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- EDUCATION ----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Jawaharlal Nehru University}{2018 -- 2023}
+    {Integrated Dual Degree (B.Tech + M.Tech) in Computer Science}{Delhi, India}
+\resumeSubHeadingListEnd
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+\vspace{3pt}
+\small
+% Fix: tighter column gap, 5 rows (Tools merged into Cloud & DevOps)
+\begin{tabularx}{\textwidth}{@{}l @{\hspace{6pt}} >{\raggedright\arraybackslash}X@{}}
+  \textbf{Languages}   & Python, JavaScript (ES6), C/C++, SQL \\[2pt]
+  \textbf{AI/ML}       & LangChain, LangGraph, PyTorch, TensorFlow, Keras, Scikit-Learn, \mbox{HuggingFace} \\[2pt]
+  \textbf{Backend}     & Flask, FastAPI, Node.js/Express, Ruby on Rails \\[2pt]
+  \textbf{Databases}   & PostgreSQL, MySQL, FAISS, ChromaDB, AstraDB \\[2pt]
+  \textbf{Cloud \& DevOps} & Docker, Linux, Git/GitHub, Microsoft Graph API, Postman, n8n \\
+\end{tabularx}
+
+\end{document}
